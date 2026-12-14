@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — The Drone Company</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Inter:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black:  #0a0a0a;
+      --yellow: #FFD100;
+      --white:  #f5f5f0;
+      --grey:   #1a1a1a;
+      --mid:    #2a2a2a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    /* ── GRID BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,209,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,209,0,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ══════════════════════════════
+       HEADER
+    ══════════════════════════════ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,209,0,0.15);
+      padding: 0 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      height: 70px;
+    }
+
+    .header-mark {
+      height: 52px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 52px;
+      background: rgba(255,209,0,0.2);
+      flex-shrink: 0;
+    }
+
+    .header-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 52px;
+    }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 0.12em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .logo-text span { color: var(--yellow); }
+
+    .logo-sub {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .header-nav {
+      margin-left: auto;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .header-nav a {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.25);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .header-nav a:hover { color: var(--yellow); }
+    .header-nav a.active { color: var(--yellow); }
+
+    /* ══════════════════════════════
+       PAGE HEADING BAND
+    ══════════════════════════════ */
+    .page-heading {
+      position: relative;
+      z-index: 1;
+      border-bottom: 1px solid var(--mid);
+      background: rgba(255,209,0,0.02);
+      overflow: hidden;
+    }
+
+    /* big faded background text for depth */
+    .page-heading::after {
+      content: 'ABOUT';
+      position: absolute;
+      right: 2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 12rem;
+      color: rgba(255,209,0,0.04);
+      letter-spacing: 0.1em;
+      pointer-events: none;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .page-heading-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 3rem;
+    }
+
+    .page-heading-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      color: rgba(255,255,255,0.25);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .page-heading-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      margin-bottom: 1rem;
+      color: var(--white);
+    }
+
+    .page-heading-title em {
+      color: var(--yellow);
+      font-style: normal;
+    }
+
+    .page-heading-sub {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.35);
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+
+    /* CTA button */
+    .btn-cta {
+      display: inline-block;
+      background: transparent;
+      border: 1px solid rgba(255,209,0,0.4);
+      color: var(--yellow);
+      padding: 0.75rem 1.75rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.25s, border-color 0.25s, color 0.25s;
+    }
+
+    .btn-cta:hover {
+      background: var(--yellow);
+      border-color: var(--yellow);
+      color: var(--black);
+    }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 7rem 3rem 5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      border-bottom: 1px solid var(--mid);
+    }
+
+    .hero-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      color: var(--yellow);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-label::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--yellow);
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5.5rem;
+      letter-spacing: 0.03em;
+      line-height: 0.95;
+      margin-bottom: 2rem;
+    }
+
+    .hero-name em {
+      color: var(--yellow);
+      font-style: normal;
+      display: block;
+    }
+
+    .hero-bio {
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: rgba(255,255,255,0.55);
+      max-width: 480px;
+    }
+
+    .hero-bio strong {
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    /* credentials panel on the right */
+    .hero-credentials {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: var(--mid);
+      border: 1px solid var(--mid);
+      align-self: end;
+    }
+
+    .cred-item {
+      background: var(--grey);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: background 0.2s;
+    }
+
+    .cred-item:hover { background: #222; }
+
+    .cred-key {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      color: rgba(255,255,255,0.25);
+      text-transform: uppercase;
+    }
+
+    .cred-val {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.85rem;
+      color: var(--white);
+      letter-spacing: 0.08em;
+    }
+
+    .cred-val.highlight { color: var(--yellow); }
+
+    /* ══════════════════════════════
+       SERVICES
+    ══════════════════════════════ */
+    .services-section {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--mid);
+    }
+
+    .section-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      color: var(--yellow);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--yellow);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 3rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--mid);
+      border: 1px solid var(--mid);
+    }
+
+    .service-card {
+      background: var(--grey);
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: background 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 2px;
+      height: 0;
+      background: var(--yellow);
+      transition: height 0.35s ease;
+    }
+
+    .service-card:hover { background: #1e1e1e; }
+    .service-card:hover::before { height: 100%; }
+
+    .service-number {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      color: var(--yellow);
+      opacity: 0.5;
+    }
+
+    .service-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    .service-desc {
+      font-size: 0.78rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ══════════════════════════════
+       BVLOS CALLOUT BAND
+    ══════════════════════════════ */
+    .bvlos-band {
+      position: relative;
+      z-index: 1;
+      background: var(--yellow);
+      padding: 3rem;
+      overflow: hidden;
+    }
+
+    .bvlos-band::before {
+      content: 'BVLOS';
+      position: absolute;
+      right: -1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 10rem;
+      color: rgba(0,0,0,0.06);
+      letter-spacing: 0.05em;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .bvlos-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .bvlos-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--black);
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    .bvlos-label span {
+      display: block;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      margin-bottom: 0.5rem;
+      opacity: 0.5;
+    }
+
+    .bvlos-text {
+      font-size: 0.85rem;
+      line-height: 1.9;
+      color: rgba(0,0,0,0.65);
+    }
+
+    .bvlos-text strong {
+      color: var(--black);
+      font-weight: 400;
+    }
+
+    /* ══════════════════════════════
+       CONTACT
+    ══════════════════════════════ */
+    .contact-section {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Contact split: details left, form right
+       with a visible divider between them */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    /* The visible vertical divider */
+    .contact-divider {
+      width: 1px;
+      background: var(--mid);
+      align-self: stretch;
+    }
+
+    .contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--mid);
+    }
+
+    .contact-item:last-child { border-bottom: none; }
+
+    .contact-key {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      color: rgba(255,255,255,0.25);
+      text-transform: uppercase;
+    }
+
+    .contact-val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+    }
+
+    .contact-val a {
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-val a:hover { color: var(--yellow); }
+
+    /* ── CONTACT FORM ── */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .form-field {
+      position: relative;
+    }
+
+    .form-field label {
+      display: block;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      color: rgba(255,255,255,0.25);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--mid);
+      padding: 0.75rem 0;
+      color: var(--white);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      outline: none;
+      transition: border-color 0.3s;
+      resize: none;
+    }
+
+    .form-field textarea { min-height: 100px; }
+
+    .form-field input:focus,
+    .form-field textarea:focus {
+      border-bottom-color: var(--yellow);
+    }
+
+    /* animated underline */
+    .form-field::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--yellow);
+      transition: width 0.35s ease;
+    }
+
+    .form-field:focus-within::after { width: 100%; }
+
+    .btn-send {
+      background: var(--yellow);
+      color: var(--black);
+      border: none;
+      padding: 1rem 2rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.25em;
+      cursor: pointer;
+      align-self: flex-start;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s;
+    }
+
+    .btn-send::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: rgba(255,255,255,0.15);
+      transform: skewX(-20deg);
+      transition: left 0.4s ease;
+    }
+
+    .btn-send:hover::before { left: 150%; }
+    .btn-send:hover { background: #ffe033; }
+
+    .form-note {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.15);
+      margin-top: -0.5rem;
+    }
+
+    /* success message */
+    .form-success {
+      display: none;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--yellow);
+      text-transform: uppercase;
+      padding: 1rem 0;
+    }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 1.5rem 3rem;
+      border-top: 1px solid var(--mid);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.15);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .footer-status {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.15);
+      letter-spacing: 0.15em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--yellow);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.2; }
+    }
+
+    /* ── PAGE FADE IN ── */
+    .hero, .services-section, .bvlos-band, .contact-section {
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .services-section { animation-delay: 0.1s; }
+    .bvlos-band       { animation-delay: 0.2s; }
+    .contact-section  { animation-delay: 0.3s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    /* ══════════════════════════════
+       RESPONSIVE — TABLET (max 900px)
+    ══════════════════════════════ */
+    @media (max-width: 900px) {
+
+      /* Hero: stack bio and credentials
+         vertically instead of side by side */
+      .hero, .contact-section {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        padding-top: 4rem;
+        padding-bottom: 3rem;
+      }
+
+      .hero-name { font-size: 3.5rem; }
+
+      /* BVLOS band: stack label and text */
+      .bvlos-inner {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      /* Services: 2 columns on tablet */
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE — MOBILE (max 600px)
+    ══════════════════════════════ */
+    @media (max-width: 600px) {
+
+      /* Header: shrink logo to fit on one line */
+      header {
+        padding: 1.25rem;
+        gap: 1rem;
+      }
+
+      .header-mark   { height: 36px; }
+      .header-divider { height: 36px; }
+      .header-text   { height: 36px; }
+
+      .logo-text {
+        font-size: 1.4rem;
+        letter-spacing: 0.08em;
+      }
+
+      .logo-sub {
+        font-size: 0.5rem;
+        letter-spacing: 0.12em;
+      }
+
+      /* Nav links in header: smaller */
+      .header-nav { gap: 1rem; }
+      .header-nav a { font-size: 0.55rem; letter-spacing: 0.12em; }
+
+      /* Hero section */
+      .hero {
+        padding: 3rem 1.25rem 2rem;
+        gap: 2.5rem;
+      }
+
+      .hero-name { font-size: 2.8rem; }
+
+      .hero-bio { font-size: 0.82rem; }
+
+      /* Credentials panel: slightly tighter */
+      .cred-item { padding: 1rem 1.25rem; }
+      .cred-val  { font-size: 0.75rem; }
+
+      /* Services: single column on mobile */
+      .services-section {
+        padding: 3rem 1.25rem;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title { font-size: 2.2rem; }
+
+      /* BVLOS band */
+      .bvlos-band { padding: 2.5rem 1.25rem; }
+      .bvlos-label { font-size: 2.5rem; }
+      .bvlos-text  { font-size: 0.8rem; }
+
+      /* Page heading */
+      .page-heading-inner { padding: 2.5rem 1.25rem; }
+      .page-heading-title { font-size: 3rem; }
+      .page-heading::after { font-size: 6rem; }
+
+      /* Contact section */
+      .contact-section { padding: 3rem 1.25rem; }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      .contact-divider { display: none; }
+
+      .contact-val { font-size: 1.4rem; }
+
+      /* Contact form */
+      .btn-send {
+        width: 100%;
+        text-align: center;
+      }
+
+      /* Footer: stack items */
+      footer {
+        padding: 1.25rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header>
+    <img class="header-mark" src="tdc-mark.svg" alt="The Drone Company mark"/>
+    <div class="header-divider"></div>
+    <div class="header-text">
+      <div class="logo-text">THE <span>DRONE</span> COMPANY</div>
+      <div class="logo-sub">Every angle. Every detail.</div>
+    </div>
+    <nav class="header-nav">
+      <a href="about.html" class="active">About</a>
+      <a href="index.html">Client Login</a>
+    </nav>
+  </header>
+
+  <!-- ══ PAGE HEADING ══ -->
+  <div class="page-heading">
+    <div class="page-heading-inner">
+      <div class="page-heading-label">The Drone Company</div>
+      <h1 class="page-heading-title">ABOUT <em>&amp;</em> CONTACT</h1>
+      <p class="page-heading-sub">Licensed drone pilot. BVLOS certified. Based in Mpumalanga.</p>
+      <a href="#contact" class="btn-cta">Get In Touch ↓</a>
+    </div>
+  </div>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero">
+    <div>
+      <div class="hero-label">The Pilot</div>
+      <h1 class="hero-name">
+        SIBUSISO
+        <em>MAHLANGU</em>
+      </h1>
+      <p class="hero-bio">
+        Based in <strong>KwaMhlanga, Mpumalanga</strong>, Sibusiso Mahlangu is a licensed commercial drone pilot
+        serving construction companies, event organisers, agricultural operations and more across South Africa.
+        With a <strong>Remote Pilot Certificate (RPC)</strong> under SACAA Part 101 and one of the few pilots
+        holding a <strong>BVLOS certificate</strong> in the region, The Drone Company delivers
+        precision aerial intelligence that goes further — literally.
+      </p>
+    </div>
+
+    <!-- Credentials panel -->
+    <div class="hero-credentials">
+      <div class="cred-item">
+        <span class="cred-key">Licence</span>
+        <span class="cred-val highlight">Remote Pilot Certificate (RPC)</span>
+      </div>
+      <div class="cred-item">
+        <span class="cred-key">Certification</span>
+        <span class="cred-val highlight">BVLOS — Beyond Visual Line of Sight</span>
+      </div>
+      <div class="cred-item">
+        <span class="cred-key">Regulation</span>
+        <span class="cred-val">SACAA Part 101</span>
+      </div>
+      <div class="cred-item">
+        <span class="cred-key">Base of Operations</span>
+        <span class="cred-val">KwaMhlanga, Mpumalanga, ZA</span>
+      </div>
+      <div class="cred-item">
+        <span class="cred-key">Coverage</span>
+        <span class="cred-val">Nationwide</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SERVICES ══ -->
+  <section class="services-section">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">SERVICES</h2>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <span class="service-number">01</span>
+        <div class="service-name">Photography</div>
+        <p class="service-desc">High-resolution aerial stills for construction documentation, marketing, inspections and records. Every shot composed with precision from the optimal altitude and angle.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">02</span>
+        <div class="service-name">Videography</div>
+        <p class="service-desc">4K aerial video for construction progress reels, promotional content, event coverage and site documentation. Smooth, cinematic footage that tells the story of your project.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">03</span>
+        <div class="service-name">Orthographic Surveys</div>
+        <p class="service-desc">Accurate top-down orthomosaic maps of your site. Ideal for construction planning, progress tracking and comparing site conditions over time with precision overlays.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">04</span>
+        <div class="service-name">3D Mapping</div>
+        <p class="service-desc">Photogrammetry-based 3D models of structures, terrain and construction sites. Delivered as interactive point clouds or mesh models for use in design and reporting workflows.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">05</span>
+        <div class="service-name">Roof &amp; Structural Inspection</div>
+        <p class="service-desc">Close-up aerial inspection of roofs, facades, towers and hard-to-reach structures. Safer and faster than scaffolding — with a full photographic report delivered post-flight.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">06</span>
+        <div class="service-name">Progress Monitoring</div>
+        <p class="service-desc">Scheduled recurring surveys that document construction progress at regular intervals. Build a visual timeline of your project from breaking ground to completion.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">07</span>
+        <div class="service-name">Agricultural Surveying</div>
+        <p class="service-desc">Crop health mapping, NDVI analysis and land surveys for farms across Mpumalanga and beyond. Identify problem areas early and make data-driven decisions for your land.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">08</span>
+        <div class="service-name">Mining &amp; Quarry Surveys</div>
+        <p class="service-desc">Stockpile volume calculations, site progress surveys and terrain mapping for mining operations. Accurate data without putting personnel at risk.</p>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">09</span>
+        <div class="service-name">Event Coverage</div>
+        <p class="service-desc">Stunning aerial photography and video for outdoor events, festivals, sporting events and private occasions. Add a perspective no ground-based camera can match.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══ BVLOS CALLOUT ══ -->
+  <div class="bvlos-band">
+    <div class="bvlos-inner">
+      <div class="bvlos-label">
+        <span>Certified</span>
+        BVLOS
+      </div>
+      <p class="bvlos-text">
+        Beyond Visual Line of Sight certification means The Drone Company can operate in conditions and at distances
+        that the majority of commercial pilots in South Africa simply cannot. <strong>Larger sites. Longer missions.
+        More data.</strong> This is a rare qualification in the region and it means your project gets covered
+        fully — not just the parts visible from the launch point.
+      </p>
+    </div>
+  </div>
+
+  <!-- ══ CONTACT ══ -->
+  <section class="contact-section" id="contact">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title">CONTACT</h2>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-details">
+        <div class="contact-item">
+          <span class="contact-key">Phone</span>
+          <div class="contact-val">
+            <a href="tel:+27813528749">081 352 8749</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-key">Email</span>
+          <div class="contact-val">
+            <!-- Replace with your real email once set up -->
+            <a href="/cdn-cgi/l/email-protection#533a3d353c13273b3637213c3d36303c7d303c7d2932"><span class="__cf_email__" data-cfemail="1970777f76596d717c7d6b76777c7a76377a76376378">[email&#160;protected]</span></a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-key">Based In</span>
+          <div class="contact-val" style="font-size:1.2rem;">KwaMhlanga, Mpumalanga</div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-key">Operating Area</span>
+          <div class="contact-val" style="font-size:1.2rem;">Nationwide, South Africa</div>
+        </div>
+        </div>
+      </div>
+
+      <!-- Vertical divider -->
+      <div class="contact-divider"></div>
+
+      <!-- Message form -->
+      <div>
+        <div class="section-label">Send a Message</div>
+        <h2 class="section-title" style="margin-bottom:2rem;">LET'S<br>TALK</h2>
+
+      <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+
+        <div class="form-field">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="John Smith" required/>
+        </div>
+
+        <div class="form-field">
+          <label for="company">Company</label>
+          <input type="text" id="company" placeholder="ABC Construction"/>
+        </div>
+
+        <div class="form-field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="john@abcconstruction.co.za" required/>
+        </div>
+
+        <div class="form-field">
+          <label for="service">Service Required</label>
+          <input type="text" id="service" placeholder="e.g. Orthographic Survey, Progress Monitoring…"/>
+        </div>
+
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell me about your project…" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-send">SEND MESSAGE</button>
+        <p class="form-note">* I'll get back to you within 24 hours.</p>
+
+        <div class="form-success" id="formSuccess">
+          ✓ &nbsp; Message received — I'll be in touch soon.
+        </div>
+
+        </form>
+      </div>
+    </div><!-- /contact-grid -->
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <span class="footer-copy">&copy; 2025 The Drone Company — Sibusiso Mahlangu</span>
+    <span class="footer-status">
+      <span class="status-dot"></span>
+      SACAA Part 101 Licensed
+    </span>
+  </footer>
+
+  <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    /*
+    ══════════════════════════════════════
+      CONTACT FORM
+      Right now this just shows a success
+      message. To make it actually send
+      emails, you'll need a service like
+      Formspree (free) — see note below.
+    ══════════════════════════════════════
+
+    HOW TO MAKE THE FORM SEND REAL EMAILS (free):
+    1. Go to https://formspree.io and create a free account
+    2. Create a new form — it gives you an endpoint URL
+    3. Change the <form> tag to:
+       <form action="https://formspree.io/f/YOUR_ID" method="POST">
+    4. Remove the onsubmit handler
+    5. Done — submissions go straight to your email
+    */
+    function handleSubmit(e) {
+      e.preventDefault();
+      const form    = document.getElementById('contactForm');
+      const success = document.getElementById('formSuccess');
+
+      // Show success me

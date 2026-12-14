@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 168" width="160" height="168">
+
+  <!-- Background for preview only - remove fill="#0a0a0a" to make it transparent -->
+  <rect width="160" height="168" fill="#0a0a0a"/>
+
+  <!-- Central body - octagon -->
+  <polygon points="68,72 80,68 92,72 96,84 92,96 80,100 68,96 64,84"
+           fill="none" stroke="#FFD100" stroke-width="2"/>
+
+  <!-- Inner core dot -->
+  <circle cx="80" cy="84" r="5" fill="#FFD100"/>
+
+  <!-- Arm: Top-Left -->
+  <line x1="68" y1="72" x2="46" y2="52" stroke="#FFD100" stroke-width="2"/>
+  <circle cx="46" cy="52" r="9" fill="none" stroke="#FFD100" stroke-width="2"/>
+  <circle cx="46" cy="52" r="3" fill="#FFD100"/>
+  <line x1="34" y1="52" x2="58" y2="52" stroke="#f5f5f0" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="46" y1="40" x2="46" y2="64" stroke="#f5f5f0" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Arm: Top-Right -->
+  <line x1="92" y1="72" x2="114" y2="52" stroke="#FFD100" stroke-width="2"/>
+  <circle cx="114" cy="52" r="9" fill="none" stroke="#FFD100" stroke-width="2"/>
+  <circle cx="114" cy="52" r="3" fill="#FFD100"/>
+  <line x1="102" y1="52" x2="126" y2="52" stroke="#f5f5f0" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="114" y1="40" x2="114" y2="64" stroke="#f5f5f0" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Arm: Bottom-Left -->
+  <line x1="68" y1="96" x2="46" y2="116" stroke="#FFD100" stroke-width="2"/>
+  <circle cx="46" cy="116" r="9" fill="none" stroke="#FFD100" stroke-width="2"/>
+  <circle cx="46" cy="116" r="3" fill="#FFD100"/>
+  <line x1="34" y1="116" x2="58" y2="116" stroke="#f5f5f0" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="46" y1="104" x2="46" y2="128" stroke="#f5f5f0" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Arm: Bottom-Right -->
+  <line x1="92" y1="96" x2="114" y2="116" stroke="#FFD100" stroke-width="2"/>
+  <circle cx="114" cy="116" r="9" fill="none" stroke="#FFD100" stroke-width="2"/>
+  <circle cx="114" cy="116" r="3" fill="#FFD100"/>
+  <line x1="102" y1="116" x2="126" y2="116" stroke="#f5f5f0" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="114" y1="104" x2="114" y2="128" stroke="#f5f5f0" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Dashed targeting circle -->
+  <circle cx="80" cy="84" r="52" fill="none" stroke="#FFD100" stroke-width="0.75" stroke-dasharray="4 6" opacity="0.35"/>
+
+  <!-- Compass tick marks -->
+  <line x1="80" y1="28" x2="80" y2="38" stroke="#FFD100" stroke-width="1.5" opacity="0.6"/>
+  <line x1="80" y1="130" x2="80" y2="140" stroke="#FFD100" stroke-width="1.5" opacity="0.6"/>
+  <line x1="24" y1="84" x2="34" y2="84" stroke="#FFD100" stroke-width="1.5" opacity="0.6"/>
+  <line x1="126" y1="84" x2="136" y2="84" stroke="#FFD100" stroke-width="1.5" opacity="0.6"/>
+
+</svg>

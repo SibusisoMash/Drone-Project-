@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>THE DRONE COMPANY</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Inter:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black: #0a0a0a;
+      --yellow: #FFD100;
+      --white: #f5f5f0;
+      --grey: #1a1a1a;
+      --mid: #333;
+    }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* --- GRID BACKGROUND --- */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,209,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,209,0,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* --- SCANLINE OVERLAY --- */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.08) 2px,
+        rgba(0,0,0,0.08) 4px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* --- HEADER --- */
+    header {
+      position: relative;
+      z-index: 10;
+      padding: 2rem 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      border-bottom: 1px solid rgba(255,209,0,0.15);
+    }
+
+    .header-mark {
+      /* The SVG mark scales to match the full height of the text block */
+      height: 52px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    /* Thin vertical divider between mark and text */
+    .header-divider {
+      width: 1px;
+      height: 52px;
+      background: rgba(255,209,0,0.2);
+      flex-shrink: 0;
+    }
+
+    .header-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 52px;
+    }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 0.12em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .logo-text span {
+      color: var(--yellow);
+    }
+
+    .logo-sub {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    .header-nav {
+      margin-left: auto;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .header-nav a {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.25);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .header-nav a:hover { color: var(--yellow); }
+
+    /* --- MAIN LOGIN AREA --- */
+    main {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .login-block {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .login-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      color: var(--yellow);
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .login-label::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--yellow);
+    }
+
+    .login-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      color: var(--white);
+    }
+
+    .login-heading em {
+      color: var(--yellow);
+      font-style: normal;
+    }
+
+    .login-sub {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 3rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* --- FORM --- */
+    .field {
+      position: relative;
+      margin-bottom: 1.25rem;
+    }
+
+    .field input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--mid);
+      padding: 0.85rem 0;
+      color: var(--white);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.9rem;
+      letter-spacing: 0.1em;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .field input:focus {
+      border-bottom-color: var(--yellow);
+    }
+
+    .field input::placeholder {
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.2em;
+      font-size: 0.75rem;
+    }
+
+    /* animated underline on focus */
+    .field::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--yellow);
+      transition: width 0.35s ease;
+    }
+
+    .field:focus-within::after {
+      width: 100%;
+    }
+
+    /* --- ERROR MESSAGE --- */
+    .error-msg {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      color: #ff4444;
+      letter-spacing: 0.15em;
+      height: 1.2rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .error-msg.visible {
+      opacity: 1;
+    }
+
+    /* --- BUTTON --- */
+    .btn-access {
+      width: 100%;
+      background: var(--yellow);
+      color: var(--black);
+      border: none;
+      padding: 1rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.25em;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s;
+    }
+
+    .btn-access::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: rgba(255,255,255,0.15);
+      transform: skewX(-20deg);
+      transition: left 0.4s ease;
+    }
+
+    .btn-access:hover::before {
+      left: 150%;
+    }
+
+    .btn-access:hover {
+      background: #ffe033;
+    }
+
+    .btn-access:active {
+      transform: scale(0.99);
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      position: relative;
+      z-index: 10;
+      padding: 1.5rem 3rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.15);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .footer-status {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.15);
+      letter-spacing: 0.15em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--yellow);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    /* --- PAGE FADE IN --- */
+    .login-block {
+      animation: fadeUp 0.8s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- SHAKE ON WRONG PASSWORD --- */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%       { transform: translateX(-8px); }
+      40%       { transform: translateX(8px); }
+      60%       { transform: translateX(-5px); }
+      80%       { transform: translateX(5px); }
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE — MOBILE
+       Kicks in for screens under 600px
+       (most phones)
+    ══════════════════════════════ */
+    @media (max-width: 600px) {
+
+      /* Header: shrink the mark and text so
+         everything fits on one line */
+      header {
+        padding: 1.25rem 1.25rem;
+        gap: 1rem;
+      }
+
+      .header-mark {
+        height: 36px;
+      }
+
+      .header-divider {
+        height: 36px;
+      }
+
+      .header-text {
+        height: 36px;
+      }
+
+      .logo-text {
+        font-size: 1.4rem;
+        letter-spacing: 0.08em;
+      }
+
+      .logo-sub {
+        font-size: 0.5rem;
+        letter-spacing: 0.15em;
+      }
+
+      /* Login block: tighter padding,
+         smaller heading so it doesn't overflow */
+      main {
+        padding: 1.5rem 1.25rem;
+        align-items: flex-start;
+        padding-top: 3rem;
+      }
+
+      .login-heading {
+        font-size: 2.6rem;
+      }
+
+      .login-label {
+        margin-bottom: 1.5rem;
+      }
+
+      .login-sub {
+        margin-bottom: 2rem;
+        font-size: 0.75rem;
+      }
+
+      /* Nav: smaller on mobile */
+      .header-nav a { font-size: 0.55rem; letter-spacing: 0.12em; }
+
+      /* Footer: stack on top of each other
+         instead of side by side */
+      footer {
+        padding: 1.25rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE — TABLET
+       Screens between 601px and 900px
+    ══════════════════════════════ */
+    @media (min-width: 601px) and (max-width: 900px) {
+      header {
+        padding: 1.5rem 2rem;
+      }
+
+      .logo-text {
+        font-size: 1.8rem;
+      }
+
+      footer {
+        padding: 1.25rem 2rem;
+      }
+    }
+
+    /* ══════════════════════════════
+       LAUNCH SEQUENCE OVERLAY
+    ══════════════════════════════ */
+    .launch-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .launch-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* drone mark spins slowly */
+    .launch-mark {
+      width: 90px;
+      height: 90px;
+      animation: launchSpin 3s linear infinite;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .launch-overlay.active .launch-mark {
+      opacity: 1;
+    }
+
+    @keyframes launchSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* scanning line that sweeps down */
+    .launch-scanner {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+      animation: scanDown 1.2s ease-in-out forwards;
+      opacity: 0;
+    }
+
+    .launch-overlay.active .launch-scanner {
+      opacity: 1;
+    }
+
+    @keyframes scanDown {
+      0%   { top: 0%;   opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+
+    /* status text area */
+    .launch-status {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .launch-text {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      color: var(--yellow);
+      text-transform: uppercase;
+      min-height: 1.2em;
+    }
+
+    /* progress bar */
+    .launch-bar-wrap {
+      width: 240px;
+      height: 1px;
+      background: rgba(255,209,0,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .launch-bar {
+      position: absolute;
+      top: 0; left: 0;
+      height: 100%;
+      width: 0%;
+      background: var(--yellow);
+      transition: width 0.1s linear;
+    }
+
+    /* grid overlay on the launch screen */
+    .launch-overlay::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,209,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,209,0,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* fade out the whole overlay at the end */
+    .launch-overlay.fade-out {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+      /* ══════════════════════════════
+       ACCESS DENIED — SCANLINE
+    ══════════════════════════════ */
+    .deny-scanline {
+      position: fixed;
+      top: -4px;
+      left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, #ff2828 20%, #ff2828 80%, transparent);
+      box-shadow: 0 0 18px 4px rgba(255,40,40,0.5);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .deny-scanline.sweep {
+      animation: denySweep 0.55s ease-in-out forwards;
+    }
+
+    @keyframes denySweep {
+      0%   { top: -4px;        opacity: 0; }
+      8%   { opacity: 1; }
+      92%  { opacity: 1; }
+      100% { top: calc(100vh); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+    <div class="deny-scanline" id="denyScanline"></div>
+
+  <!-- ══ LAUNCH SEQUENCE OVERLAY ══ -->
+  <div class="launch-overlay" id="launchOverlay">
+    <div class="launch-scanner"></div>
+    <img class="launch-mark" src="tdc-mark.svg" alt=""/>
+    <div class="launch-status">
+      <div class="launch-text" id="launchText"></div>
+      <div class="launch-bar-wrap">
+        <div class="launch-bar" id="launchBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <!-- Drone mark icon - make sure tdc-mark.svg is in the same folder as this file -->
+    <img class="header-mark" src="tdc-mark.svg" alt="The Drone Company mark"/>
+
+    <!-- Thin vertical line separating mark from text -->
+    <div class="header-divider"></div>
+
+    <!-- Text: company name + caption, same height as the mark -->
+    <div class="header-text">
+      <div class="logo-text">THE <span>DRONE</span> COMPANY</div>
+      <div class="logo-sub">Every angle. Every detail.</div>
+    </div>
+    <nav class="header-nav">
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="login-block" id="loginBlock">
+
+      <div class="login-label">Client Portal</div>
+      <h1 class="login-heading">ACCESS<br><em>YOUR</em><br>PROJECT</h1>
+      <p class="login-sub">Enter your credentials to view your project files.</p>
+
+      <div class="field">
+        <input type="text" id="clientId" placeholder="CLIENT ID" autocomplete="off" spellcheck="false"/>
+      </div>
+
+      <div class="field">
+        <input type="password" id="password" placeholder="PASSWORD" autocomplete="off"/>
+      </div>
+
+      <div class="error-msg" id="errorMsg">ACCESS DENIED — INVALID CREDENTIALS</div>
+
+      <button class="btn-access" onclick="handleLogin()">ENTER PROJECT</button>
+
+    </div>
+  </main>
+
+  <footer>
+    <span class="footer-copy">&copy; 2025 The Drone Company</span>
+    <span class="footer-status">
+      <span class="status-dot"></span>
+      SYSTEM ONLINE
+    </span>
+  </footer>
+
+  <script>
+    /*
+    ============================================================
+      HOW PASSWORD PROTECTION WORKS (simple version)
+      - We store a list of clients, each with an ID and password
+      - When the user clicks ENTER, we check if their input matches
+      - If it matches, we redirect them to their project page
+      - Each client gets their own HTML file (e.g. client-abc.html)
+    ============================================================
+    */
+
+    const clients = [
+      {
+        id: "CLIENTABC",          // <-- change this to your client's ID
+        password: "project2025",  // <-- change this to their password
+        page: "project-abc.html"  // <-- the file they'll land on
+      },
+      {
+        id: "CLIENTXYZ",
+        password: "buildxyz99",
+        page: "project-xyz.html"
+      }
+      // Add more clients here following the same pattern
+    ];
+
+    function handleLogin() {
+      const enteredId  = document.getElementById('clientId').value.trim().toUpperCase();
+      const enteredPass = document.getElementById('password').value.trim();
+      const match = clients.find(c => c.id === enteredId && c.password === enteredPass);
+
+      if (match) {
+        launchSequence(match.page);
+      } else {
+        deniedSequence();
+      }
+    }
+
+    // Enter key triggers login
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') handleLogin();
+    });
+
+    // Clear error when user types
+    document.getElementById('clientId').addEventListener('input', function() {
+      document.getElementById('errorMsg').classList.remove('visible');
+    });
+    document.getElementById('password').addEventListener('input', function() {
+      document.getElementById('errorMsg').classList.remove('visible');
+    });
+
+    /* ════════════════════════════════════
+       SUCCESS — LAUNCH SEQUENCE
+    ════════════════════════════════════ */
+    function launchSequence(targetPage) {
+      const overlay = document.getElementById('launchOverlay');
+      const textEl  = document.getElementById('launchText');
+      const barEl   = document.getElementById('launchBar');
+
+      const lines = [
+        'VERIFYING CREDENTIALS...',
+        'CLEARANCE GRANTED.',
+        'LOADING PROJECT DATA...',
+      ];
+
+      overlay.classList.add('active');
+
+      let lineIndex = 0, charIndex = 0, progress = 0;
+
+      function typeLine() {
+        if (lineIndex >= lines.length) return;
+        const line = lines[lineIndex];
+        if (charIndex < line.length) {
+          textEl.textContent = line.slice(0, charIndex + 1);
+          charIndex++;
+          setTimeout(typeLine, 45);
+        } else {
+          lineIndex++;
+          charIndex = 0;
+          setTimeout(typeLine, 400);
+        }
+      }
+
+      function fillBar() {
+        if (progress >= 100) {
+          setTimeout(() => {
+            overlay.classList.add('fade-out');
+            setTimeout(() => { window.location.href = targetPage; }, 500);
+          }, 200);
+          return;
+        }
+        progress += 1.5;
+        barEl.style.width = Math.min(progress, 100) + '%';
+        setTimeout(fillBar, 30);
+      }
+
+      typeLine();
+      setTimeout(fillBar, 300);
+    }
+
+    /* ════════════════════════════════════
+       DENIED — RED SCANLINE
+    ════════════════════════════════════ */
+    function deniedSequence() {
+      const line       = document.getElementById('denyScanline');
+      const errorMsg   = document.getElementById('errorMsg');
+      const loginBlock = document.getElementById('loginBlock');
+
+      // Sweep the red line top to bottom
+      line.classList.remove('sweep');
+      void line.offsetWidth;
+      line.classList.add('sweep');
+
+      // Shake the form
+      loginBlock.classList.remove('shake');
+      void loginBlock.offsetWidth;
+      loginBlock.classList.add('shake');
+
+      // Show error text
+      errorMsg.classList.add('visible');
+    }
+  </script>
+
+</body>
+</html>

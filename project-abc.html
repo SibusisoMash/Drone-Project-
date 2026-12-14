@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project ABC — The Drone Company</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&family=Inter:wght@300;400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --black:  #0a0a0a;
+      --yellow: #FFD100;
+      --white:  #f5f5f0;
+      --grey:   #1a1a1a;
+      --mid:    #2a2a2a;
+      --dim:    rgba(255,255,255,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+    }
+
+    /* ── GRID BACKGROUND ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,209,0,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,209,0,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ══════════════════════════════
+       HEADER
+    ══════════════════════════════ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,209,0,0.15);
+      padding: 0 3rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      height: 70px;
+    }
+
+    .header-mark {
+      height: 52px;
+      width: auto;
+      flex-shrink: 0;
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 52px;
+      background: rgba(255,209,0,0.2);
+      flex-shrink: 0;
+    }
+
+    .header-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 52px;
+    }
+
+    .logo-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem;
+      letter-spacing: 0.12em;
+      color: var(--white);
+      line-height: 1;
+    }
+
+    .logo-text span { color: var(--yellow); }
+
+    .logo-sub {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+    }
+
+    /* nav links (About etc) */
+    .header-nav {
+      margin-left: auto;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .header-nav a {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.25);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .header-nav a:hover { color: var(--yellow); }
+    .header-nav a.active { color: var(--yellow); }
+
+    /* logout link far right */
+    .header-logout {
+      margin-left: 1.5rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.25);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .header-logout:hover { color: var(--yellow); }
+
+    /* ══════════════════════════════
+       PROJECT TABS NAV
+    ══════════════════════════════ */
+    .tabs-bar {
+      position: sticky;
+      top: 70px;
+      z-index: 90;
+      background: rgba(10,10,10,0.9);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--mid);
+      padding: 0 3rem;
+      display: flex;
+      align-items: flex-end;
+      gap: 0;
+      overflow-x: auto;
+    }
+
+    .tabs-bar::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 1rem 1.5rem;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+      position: relative;
+    }
+
+    .tab-btn:hover { color: var(--white); }
+
+    .tab-btn.active {
+      color: var(--yellow);
+      border-bottom-color: var(--yellow);
+    }
+
+    /* project number badge on each tab */
+    .tab-btn .tab-num {
+      font-size: 0.55rem;
+      opacity: 0.4;
+      margin-right: 0.5rem;
+    }
+
+    /* ══════════════════════════════
+       PROJECT PANEL (the content
+       for whichever tab is active)
+    ══════════════════════════════ */
+    .project-panel {
+      display: none;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .project-panel.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ══════════════════════════════
+       SECTION WRAPPER
+    ══════════════════════════════ */
+    .section {
+      position: relative;
+      z-index: 1;
+      padding: 5rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      color: var(--yellow);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 1px;
+      background: var(--yellow);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.05em;
+      margin-bottom: 3rem;
+      max-width: 480px;
+    }
+
+    /* Divider between sections */
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--mid);
+      margin: 0;
+    }
+
+    /* ══════════════════════════════
+       PROJECT HERO (title area at
+       top of each project)
+    ══════════════════════════════ */
+    .project-hero {
+      position: relative;
+      z-index: 1;
+      padding: 3rem 3rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      border-bottom: 1px solid var(--mid);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .project-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 4rem;
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    .project-name em {
+      color: var(--yellow);
+      font-style: normal;
+    }
+
+    .project-meta {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .meta-key {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.25em;
+      color: rgba(255,255,255,0.25);
+      text-transform: uppercase;
+    }
+
+    .meta-val {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.8rem;
+      color: var(--white);
+      letter-spacing: 0.1em;
+    }
+
+    /* ══════════════════════════════
+       BEFORE / AFTER SCRUBBER
+    ══════════════════════════════ */
+    .scrubber-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      cursor: col-resize;
+      border: 1px solid var(--mid);
+      user-select: none;
+    }
+
+    .scrubber-before,
+    .scrubber-after {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* PLACEHOLDER images - replace src with real ones later */
+    .scrubber-before {
+      background-color: #1a1a2e;
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255,209,0,0.03) 0px,
+        rgba(255,209,0,0.03) 1px,
+        transparent 1px,
+        transparent 20px
+      );
+    }
+
+    .scrubber-after {
+      background-color: #0d2137;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255,209,0,0.05) 0px,
+        rgba(255,209,0,0.05) 1px,
+        transparent 1px,
+        transparent 20px
+      );
+      /* clipped by JS */
+    }
+
+    /* placeholder labels */
+    .scrubber-before::after,
+    .scrubber-after::after {
+      position: absolute;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      padding: 0.4rem 0.8rem;
+      top: 1.25rem;
+    }
+
+    .scrubber-before::after {
+      content: 'BEFORE';
+      left: 1.25rem;
+      background: rgba(0,0,0,0.6);
+      color: rgba(255,255,255,0.5);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .scrubber-after::after {
+      content: 'AFTER';
+      right: 1.25rem;
+      background: rgba(255,209,0,0.15);
+      color: var(--yellow);
+      border: 1px solid rgba(255,209,0,0.3);
+    }
+
+    /* placeholder centre text */
+    .scrubber-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .scrubber-placeholder span {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.15);
+      text-transform: uppercase;
+    }
+
+    /* drag handle */
+    .scrubber-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--yellow);
+      z-index: 10;
+      pointer-events: none;
+      transform: translateX(-50%);
+    }
+
+    .scrubber-handle::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--yellow);
+      border: 2px solid var(--black);
+    }
+
+    /* arrows inside circle */
+    .scrubber-handle::after {
+      content: '◀  ▶';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 0.5rem;
+      color: var(--black);
+      white-space: nowrap;
+      letter-spacing: 0.1em;
+    }
+
+    .scrubber-hint {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.2);
+      text-align: center;
+      margin-top: 0.75rem;
+      text-transform: uppercase;
+    }
+
+    /* ══════════════════════════════
+       3D SCAN SECTION
+    ══════════════════════════════ */
+    .scan-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: 1px solid var(--mid);
+      overflow: hidden;
+      background: var(--grey);
+    }
+
+    .scan-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .scan-icon {
+      opacity: 0.15;
+    }
+
+    .scan-placeholder p {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: rgba(255,255,255,0.2);
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 2;
+    }
+
+    /* When you have a real Sketchfab/Matterport embed:
+       replace the scan-placeholder div with an <iframe> */
+    .scan-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ══════════════════════════════
+       VIDEO SECTION
+    ══════════════════════════════ */
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: 1px solid var(--mid);
+      overflow: hidden;
+      background: var(--grey);
+    }
+
+    .video-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .play-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,209,0,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.3;
+    }
+
+    .play-btn::after {
+      content: '';
+      border-left: 20px solid var(--yellow);
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      margin-left: 4px;
+    }
+
+    .video-placeholder p {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      color: rgba(255,255,255,0.2);
+      text-transform: uppercase;
+      text-align: center;
+      line-height: 2;
+    }
+
+    /* When you have a real video:
+       replace placeholder with <video controls> or YouTube iframe */
+    .video-wrap video,
+    .video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    /* ══════════════════════════════
+       PHOTO GALLERY
+    ══════════════════════════════ */
+    .gallery-grid {
+      display: flex;
+      flex-direction: row;
+      gap: 1px;
+      background: var(--mid);
+      border: 1px solid var(--mid);
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      cursor: grab;
+    }
+
+    .gallery-grid:active { cursor: grabbing; }
+
+    /* thin yellow scrollbar */
+    .gallery-grid::-webkit-scrollbar { height: 3px; }
+    .gallery-grid::-webkit-scrollbar-track { background: var(--black); }
+    .gallery-grid::-webkit-scrollbar-thumb { background: var(--yellow); }
+
+    .gallery-item {
+      position: relative;
+      flex: 0 0 320px;
+      height: 240px;
+      background: var(--grey);
+      overflow: hidden;
+      cursor: pointer;
+      scroll-snap-align: start;
+    }
+
+    /* placeholder tinted box */
+    .gallery-item-inner {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #111 0%, #1a1a1a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-item-inner {
+      transform: scale(1.04);
+    }
+
+    /* real image: add <img> inside .gallery-item-inner */
+    .gallery-item-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-placeholder-icon {
+      opacity: 0.08;
+    }
+
+    /* date + caption overlay */
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(transparent, rgba(0,0,0,0.75));
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-date {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--yellow);
+    }
+
+    .gallery-caption {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ── LIGHTBOX ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.92);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox-img {
+      max-width: 90vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border: 1px solid var(--mid);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem; right: 2rem;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.4);
+      font-size: 1.5rem;
+      cursor: pointer;
+      font-family: 'Share Tech Mono', monospace;
+      transition: color 0.2s;
+    }
+
+    .lightbox-close:hover { color: var(--yellow); }
+
+    .lightbox-meta {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: rgba(255,255,255,0.3);
+      text-align: center;
+    }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 1.5rem 3rem;
+      border-top: 1px solid var(--mid);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4rem;
+    }
+
+    .footer-copy {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.15);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .footer-status {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.15);
+      letter-spacing: 0.15em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--yellow);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.2; }
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE — TABLET (max 900px)
+    ══════════════════════════════ */
+    @media (max-width: 900px) {
+
+      /* Project hero: wrap meta below title */
+      .project-hero {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+      }
+
+      .project-meta { flex-wrap: wrap; gap: 1.5rem; }
+      .project-name { font-size: 3rem; }
+      .section-title { font-size: 2.2rem; }
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE — MOBILE (max 600px)
+    ══════════════════════════════ */
+    @media (max-width: 600px) {
+
+      /* Header */
+      header {
+        padding: 1.25rem;
+        gap: 1rem;
+        height: auto;
+        min-height: 60px;
+      }
+
+      .header-mark    { height: 36px; }
+      .header-divider { height: 36px; }
+      .header-text    { height: 36px; }
+
+      .logo-text {
+        font-size: 1.4rem;
+        letter-spacing: 0.08em;
+      }
+
+      .logo-sub {
+        font-size: 0.5rem;
+        letter-spacing: 0.12em;
+      }
+
+      .header-logout { font-size: 0.55rem; }
+
+      /* Tabs: smaller text, scrollable */
+      .tabs-bar {
+        padding: 0 1.25rem;
+        top: 60px; /* matches new header height */
+      }
+
+      .tab-btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.6rem;
+        letter-spacing: 0.12em;
+      }
+
+      /* Project hero */
+      .project-hero {
+        padding: 2rem 1.25rem 1.5rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+      }
+
+      .project-name  { font-size: 2.4rem; }
+      .project-meta  { gap: 1rem; flex-wrap: wrap; }
+      .meta-val      { font-size: 0.7rem; }
+
+      /* Sections */
+      .section {
+        padding: 3rem 1.25rem;
+      }
+
+      .section-title { font-size: 1.8rem; }
+
+      /* Before/after scrubber hint text */
+      .scrubber-hint { font-size: 0.55rem; }
+
+      /* Gallery: narrower cards on mobile
+         so you can see there are more to scroll */
+      .gallery-item { flex: 0 0 260px; height: 200px; }
+
+      /* Footer */
+      footer {
+        padding: 1.25rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+
+    /* ══════════════════════════════
+       SCROLL FADE-IN
+       Sections start invisible and
+       fade up as they enter the viewport
+    ══════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* stagger delay for child elements */
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+  <!-- ══ HEADER ══ -->
+  <header>
+    <img class="header-mark" src="tdc-mark.svg" alt="The Drone Company"/>
+    <div class="header-divider"></div>
+    <div class="header-text">
+      <div class="logo-text">THE <span>DRONE</span> COMPANY</div>
+      <div class="logo-sub">Every angle. Every detail.</div>
+    </div>
+    <nav class="header-nav">
+      <a href="about.html">About</a>
+    </nav>
+    <a href="index.html" class="header-logout">← Log Out</a>
+  </header>
+
+  <!-- ══ PROJECT TABS ══
+       Each tab corresponds to a project.
+       To add a new project: copy a .tab-btn and a .project-panel block,
+       change the data-tab and id values to match.
+  ══ -->
+  <nav class="tabs-bar">
+    <button class="tab-btn active" data-tab="project-abc" onclick="switchTab(this)">
+      <span class="tab-num">01</span>Project Alpha
+    </button>
+    <button class="tab-btn" data-tab="project-xyz" onclick="switchTab(this)">
+      <span class="tab-num">02</span>Project Beta
+    </button>
+    <button class="tab-btn" data-tab="project-03" onclick="switchTab(this)">
+      <span class="tab-num">03</span>Project Gamma
+    </button>
+    <!-- Add more tabs here -->
+  </nav>
+
+  <!-- ══════════════════════════════
+       PROJECT: ALPHA
+  ══════════════════════════════ -->
+  <div class="project-panel active" id="project-abc">
+
+    <!-- Project title + meta -->
+    <div class="project-hero reveal">
+      <div>
+        <div class="section-label">Active Project</div>
+        <h1 class="project-name">SITE <em>ALPHA</em></h1>
+      </div>
+      <div class="project-meta">
+        <div class="meta-item">
+          <span class="meta-key">Client</span>
+          <span class="meta-val">ABC Construction</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-key">Location</span>
+          <span class="meta-val">Johannesburg, ZA</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-key">Last Survey</span>
+          <span class="meta-val">2025-02-18</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-key">Status</span>
+          <span class="meta-val" style="color:var(--yellow)">In Progress</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 1: BEFORE / AFTER ── -->
+    <div class="section reveal">
+      <div class="section-label">Orthographic Survey</div>
+      <h2 class="section-title">BEFORE / AFTER</h2>
+      <p class="section-desc">Drag the slider left or right to compare survey dates. Orthographic projection — north up.</p>
+
+      <div class="scrubber-wrap" id="scrubber-abc">
+        <!-- BEFORE layer -->
+        <div class="scrubber-before" id="scrubber-abc-before"></div>
+        <!-- AFTER layer — clipped to show only the right portion -->
+        <div class="scrubber-after" id="scrubber-abc-after"
+             style="clip-path: inset(0 0 0 50%)"></div>
+        <!-- Drag handle -->
+        <div class="scrubber-handle" id="scrubber-abc-handle" style="left: 50%"></div>
+        <!-- Placeholder text (remove once you add real images) -->
+        <div class="scrubber-placeholder">
+          <span>Add orthographic images via CSS background-image</span>
+        </div>
+      </div>
+      <p class="scrubber-hint">Drag to scrub · Tap and drag on mobile</p>
+    </div>
+
+    <hr class="section-divider"/>
+
+    <!-- ── SECTION 2: 3D SCAN ── -->
+    <div class="section reveal">
+      <div class="section-label">Point Cloud / Mesh</div>
+      <h2 class="section-title">3D SCAN</h2>
+      <p class="section-desc">Interactive 3D model of the site. Click and drag to orbit. Scroll to zoom.</p>
+
+      <div class="scan-frame-wrap">
+        <!--
+          TO ADD A REAL 3D SCAN:
+          Delete the scan-placeholder div below and replace with:
+
+          Sketchfab:
+          <iframe src="https://sketchfab.com/models/YOUR_MODEL_ID/embed" allowfullscreen></iframe>
+
+          Matterport:
+          <iframe src="https://my.matterport.com/show/?m=YOUR_MODEL_ID" allowfullscreen></iframe>
+
+          DroneDeploy / Pix4D share link also works as an iframe.
+        -->
+        <div class="scan-placeholder">
+          <svg class="scan-icon" width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <rect x="20" y="35" width="40" height="25" stroke="#FFD100" stroke-width="1.5"/>
+            <line x1="20" y1="35" x2="10" y2="20" stroke="#FFD100" stroke-width="1.5"/>
+            <line x1="60" y1="35" x2="70" y2="20" stroke="#FFD100" stroke-width="1.5"/>
+            <line x1="20" y1="60" x2="10" y2="65" stroke="#FFD100" stroke-width="1.5"/>
+            <line x1="60" y1="60" x2="70" y2="65" stroke="#FFD100" stroke-width="1.5"/>
+            <line x1="10" y1="20" x2="70" y2="20" stroke="#FFD100" stroke-width="1.5"/>
+            <line x1="10" y1="20" x2="10" y2="65" stroke="#FFD100" stroke-width="1.5"/>
+            <line x1="70" y1="20" x2="70" y2="65" stroke="#FFD100" stroke-width="1.5"/>
+            <line x1="10" y1="65" x2="70" y2="65" stroke="#FFD100" stroke-width="1.5"/>
+          </svg>
+          <p>
+            3D scan will appear here<br/>
+            Paste your Sketchfab, Matterport<br/>
+            or DroneDeploy embed link
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider"/>
+
+    <!-- ── SECTION 3: VIDEO ── -->
+    <div class="section reveal">
+      <div class="section-label">Aerial Footage</div>
+      <h2 class="section-title">VIDEO</h2>
+      <p class="section-desc">Full resolution aerial video of the site. Captured at 4K.</p>
+
+      <div class="video-wrap">
+        <!--
+          TO ADD A REAL VIDEO:
+
+          Local file:
+          <video controls>
+            <source src="videos/site-alpha.mp4" type="video/mp4"/>
+          </video>
+
+          YouTube:
+          <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen></iframe>
+
+          Vimeo:
+          <iframe src="https://player.vimeo.com/video/YOUR_VIDEO_ID" allowfullscreen></iframe>
+        -->
+        <div class="video-placeholder">
+          <div class="play-btn"></div>
+          <p>
+            Video will appear here<br/>
+            Add a local .mp4 or paste a YouTube/Vimeo embed
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="section-divider"/>
+
+    <!-- ── SECTION 4: PHOTO GALLERY ── -->
+    <div class="section reveal">
+      <div class="section-label">Site Photography</div>
+      <h2 class="section-title">PHOTO ALBUM</h2>
+      <p class="section-desc">Hover any image to see the capture date. Click to enlarge.</p>
+
+      <!--
+        HOW TO ADD REAL PHOTOS:
+        Replace each .gallery-item-inner div with:
+        <div class="gallery-item-inner">
+          <img src="photos/site-alpha-001.jpg" alt="Site Alpha Jan 2025"/>
+        </div>
+        And update the data-date and data-caption attributes on the parent .gallery-item
+      -->
+      <div class="gallery-grid">
+
+        <div class="gallery-item" data-date="2025-01-10" data-caption="North elevation" onclick="openLightbox(this)">
+          <div class="gallery-item-inner">
+            <svg class="gallery-placeholder-icon" width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="10" width="40" height="30" rx="2" stroke="#FFD100" stroke-width="1.5"/>
+              <circle cx="24" cy="25" r="7" stroke="#FFD100" stroke-width="1.5"/>
+              <circle cx="35" cy="16" r="2" fill="#FFD100"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-date">2025-01-10</span>
+            <span class="gallery-caption">North elevation</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-date="2025-01-10" data-caption="South elevation" onclick="openLightbox(this)">
+          <div class="gallery-item-inner">
+            <svg class="gallery-placeholder-icon" width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="10" width="40" height="30" rx="2" stroke="#FFD100" stroke-width="1.5"/>
+              <circle cx="24" cy="25" r="7" stroke="#FFD100" stroke-width="1.5"/>
+              <circle cx="35" cy="16" r="2" fill="#FFD100"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-date">2025-01-10</span>
+            <span class="gallery-caption">South elevation</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-date="2025-02-03" data-caption="Rooftop overview" onclick="openLightbox(this)">
+          <div class="gallery-item-inner">
+            <svg class="gallery-placeholder-icon" width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="10" width="40" height="30" rx="2" stroke="#FFD100" stroke-width="1.5"/>
+              <circle cx="24" cy="25" r="7" stroke="#FFD100" stroke-width="1.5"/>
+              <circle cx="35" cy="16" r="2" fill="#FFD100"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-date">2025-02-03</span>
+            <span class="gallery-caption">Rooftop overview</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-date="2025-02-03" data-caption="East face progress" onclick="openLightbox(this)">
+          <div class="gallery-item-inner">
+            <svg class="gallery-placeholder-icon" width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="10" width="40" height="30" rx="2" stroke="#FFD100" stroke-width="1.5"/>
+              <circle cx="24" cy="25" r="7" stroke="#FFD100" stroke-width="1.5"/>
+              <circle cx="35" cy="16" r="2" fill="#FFD100"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-date">2025-02-03</span>
+            <span class="gallery-caption">East face progress</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-date="2025-02-18" data-caption="Drone overview" onclick="openLightbox(this)">
+          <div class="gallery-item-inner">
+            <svg class="gallery-placeholder-icon" width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="10" width="40" height="30" rx="2" stroke="#FFD100" stroke-width="1.5"/>
+              <circle cx="24" cy="25" r="7" stroke="#FFD100" stroke-width="1.5"/>
+              <circle cx="35" cy="16" r="2" fill="#FFD100"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-date">2025-02-18</span>
+            <span class="gallery-caption">Drone overview</span>
+          </div>
+        </div>
+
+        <div class="gallery-item" data-date="2025-02-18" data-caption="Site perimeter" onclick="openLightbox(this)">
+          <div class="gallery-item-inner">
+            <svg class="gallery-placeholder-icon" width="48" height="48" viewBox="0 0 48 48" fill="none">
+              <rect x="4" y="10" width="40" height="30" rx="2" stroke="#FFD100" stroke-width="1.5"/>
+              <circle cx="24" cy="25" r="7" stroke="#FFD100" stroke-width="1.5"/>
+              <circle cx="35" cy="16" r="2" fill="#FFD100"/>
+            </svg>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-date">2025-02-18</span>
+            <span class="gallery-caption">Site perimeter</span>
+          </div>
+        </div>
+
+      </div><!-- /gallery-grid -->
+    </div>
+
+  </div><!-- /project-abc panel -->
+
+
+  <!-- ══════════════════════════════
+       PROJECT: BETA (placeholder)
+       Duplicate this whole block for each new project
+  ══════════════════════════════ -->
+  <div class="project-panel" id="project-xyz">
+    <div class="project-hero reveal">
+      <div>
+        <div class="section-label">Active Project</div>
+        <h1 class="project-name">SITE <em>BETA</em></h1>
+      </div>
+      <div class="project-meta">
+        <div class="meta-item">
+          <span class="meta-key">Client</span>
+          <span class="meta-val">XYZ Developments</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-key">Status</span>
+          <span class="meta-val" style="color:var(--yellow)">Awaiting Survey</span>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <p style="font-family:'Share Tech Mono',monospace; font-size:0.7rem; letter-spacing:0.2em; color:rgba(255,255,255,0.2); text-transform:uppercase;">
+        Content for Project Beta will appear here once assets are uploaded.
+      </p>
+    </div>
+  </div>
+
+  <!-- PROJECT: GAMMA -->
+  <div class="project-panel" id="project-03">
+    <div class="project-hero reveal">
+      <div>
+        <div class="section-label">Upcoming Project</div>
+        <h1 class="project-name">SITE <em>GAMMA</em></h1>
+      </div>
+    </div>
+    <div class="section">
+      <p style="font-family:'Share Tech Mono',monospace; font-size:0.7rem; letter-spacing:0.2em; color:rgba(255,255,255,0.2); text-transform:uppercase;">
+        Content for Project Gamma will appear here once assets are uploaded.
+      </p>
+    </div>
+  </div>
+
+  <!-- ══ LIGHTBOX ══ -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt=""/>
+    <div class="lightbox-meta" id="lightbox-meta"></div>
+  </div>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <span class="footer-copy">&copy; 2025 The Drone Company</span>
+    <span class="footer-status">
+      <span class="status-dot"></span>
+      SECURE SESSION
+    </span>
+  </footer>
+
+  <script>
+    /* ════════════════════════════════════
+       TAB SWITCHING
+       Hides all panels, shows the clicked one
+    ════════════════════════════════════ */
+    function switchTab(btn) {
+      // Deactivate all tabs
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.project-panel').forEach(p => p.classList.remove('active'));
+
+      // Activate clicked tab and matching panel
+      btn.classList.add('active');
+      const targetId = btn.getAttribute('data-tab');
+      const panel = document.getElementById(targetId);
+      if (panel) {
+        panel.classList.add('active');
+        // Scroll to top of content
+        window.scrollTo({ top: 140, behavior: 'smooth' });
+      }
+    }
+
+    /* ════════════════════════════════════
+       BEFORE / AFTER SCRUBBER
+       Works by clipping the 'after' layer
+       and moving a handle along the X axis
+    ════════════════════════════════════ */
+    function initScrubber(wrapperId) {
+      const wrap   = document.getElementById(wrapperId);
+      const after  = document.getElementById(wrapperId + '-after');
+      const handle = document.getElementById(wrapperId + '-handle');
+
+      if (!wrap || !after || !handle) return;
+
+      let dragging = false;
+
+      function setPosition(clientX) {
+        const rect = wrap.getBoundingClientRect();
+        let pct = (clientX - rect.left) / rect.width * 100;
+        pct = Math.max(2, Math.min(98, pct)); // clamp edges
+
+        handle.style.left = pct + '%';
+        after.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      }
+
+      // Mouse
+      wrap.addEventListener('mousedown', e => { dragging = true; setPosition(e.clientX); });
+      window.addEventListener('mousemove', e => { if (dragging) setPosition(e.clientX); });
+      window.addEventListener('mouseup',   () => { dragging = false; });
+
+      // Touch
+      wrap.addEventListener('touchstart', e => { dragging = true; setPosition(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchmove', e => { if (dragging) setPosition(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('touchend',  () => { dragging = false; });
+    }
+
+    // Initialise all scrubbers
+    initScrubber('scrubber-abc');
+    // Add more: initScrubber('scrubber-xyz'); when you build out other projects
+
+    /* ════════════════════════════════════
+       LIGHTBOX
+       Opens when a gallery photo is clicked
+    ════════════════════════════════════ */
+    function openLightbox(item) {
+      const lb     = document.getElementById('lightbox');
+      const img    = document.getElementById('lightbox-img');
+      const meta   = document.getElementById('lightbox-meta');
+
+      // Try to find an <img> inside the gallery item
+      const srcImg = item.querySelector('img');
+      if (srcImg) {
+        img.src = srcImg.src;
+        img.style.display = 'block';
+      } else {
+        // No real image yet — hide the img tag
+        img.src = '';
+        img.style.display = 'none';
+      }
+
+      const date    = item.getAttribute('data-date') || '';
+      const caption = item.getAttribute('data-caption') || '';
+      meta.textContent = [date, caption].filter(Boolean).join('  ·  ');
+
+      lb.classList.add('open');
+    }
+
+    function closeLightbox(e) {
+      // Close if clicking backdrop or close button (not the image itself)
+      if (!e || e.target !== document.getElementById('lightbox-img')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+
+    /* ════════════════════════════════════
+       GALLERY DRAG TO SCROLL
+       Lets the user click-and-drag the photo
+       strip horizontally like a film reel
+    ════════════════════════════════════ */
+    document.querySelectorAll('.gallery-grid').forEach(grid => {
+      let isDown = false, startX, scrollLeft;
+
+      grid.addEventListener('mousedown', e => {
+        // Don't hijack if they're clicking a photo to open lightbox
+        isDown = true;
+        startX = e.pageX - grid.offsetLeft;
+        scrollLeft = grid.scrollLeft;
+      });
+      grid.addEventListener('mouseleave', () => isDown = false);
+      grid.addEventListener('mouseup',    () => isDown = false);
+      grid.addEventListener('mousemove',  e => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x    = e.pageX - grid.offsetLeft;
+        const walk = (x - startX) * 1.5;
+        grid.scrollLeft = scrollLeft - walk;
+      });
+    });
+
+    // Close lightbox with Escape key
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    /* ════════════════════════════════════
+       SCROLL FADE-IN OBSERVER
+       Watches .reveal elements and adds
+       .visible when they enter the viewport
+    ════════════════════════════════════ */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Stop watching once revealed — no need to re-animate
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12  // triggers when 12% of the element is visible
+    });
+
+    // Observe all .reveal elements
+    document.querySelectorAll('.reveal').forEach(el => {
+      revealObserver.observe(el);
+    });
+
+    /* ════════════════════════════════════
+       SCRUBBER AUTO-DEMO
+       On first load, the handle slides left
+       then right once to show the client
+       how to use the before/after scrubber
+    ════════════════════════════════════ */
+    function autoDemo(wrapperId) {
+      const after  = document.getElementById(wrapperId + '-after');
+      const handle = document.getElementById(wrapperId + '-handle');
+      if (!after || !handle) return;
+
+      // Wait a beat after page load before starting
+      setTimeout(() => {
+        const duration = 600; // ms per move
+        const steps    = 40;
+        const interval = duration / steps;
+
+        let step = 0;
+        const moves = [
+          { from: 50, to: 20 },  // slide left to show BEFORE
+          { from: 20, to: 80 },  // slide right to show AFTER
+          { from: 80, to: 50 },  // settle back to centre
+        ];
+
+        let moveIndex = 0;
+
+        function animate() {
+          if (moveIndex >= moves.length) return;
+
+          const { from, to } = moves[moveIndex];
+          const totalSteps   = steps;
+          let   localStep    = 0;
+
+          const timer = setInterval(() => {
+            localStep++;
+            // Ease in-out curve
+            const t   = localStep / totalSteps;
+            const ease = t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+            const pct  = from + (to - from) * ease;
+
+            handle.style.left        = pct + '%';
+            after.style.clipPath     = `inset(0 0 0 ${pct}%)`;
+
+            if (localStep >= totalSteps) {
+              clearInterval(timer);
+              moveIndex++;
+              setTimeout(animate, 120); // pause between moves
+            }
+          }, interval);
+        }
+
+        animate();
+      }, 1200); // delay after page load
+    }
+
+    // Run auto-demo on the first scrubber
+    autoDemo('scrubber-abc');
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 180" width="520" height="180">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Share+Tech+Mono&amp;display=swap');
+    </style>
+  </defs>
+
+  <!-- Background (transparent in production, black here for preview) -->
+  <rect width="520" height="180" fill="#0a0a0a"/>
+
+  <!-- ============================
+       DRONE MARK (top-down view)
+       Centre: 68, 90
+  ============================= -->
+
+  <!-- Central body - octagon shape -->
+  <polygon points="68,72 80,68 92,72 96,84 92,96 80,100 68,96 64,84"
+           fill="none" stroke="#FFD100" stroke-width="2"/>
+
+  <!-- Inner core dot -->
+  <circle cx="80" cy="84" r="5" fill="#FFD100"/>
+
+  <!-- Arm: Top-Left -->
+  <line x1="68" y1="72" x2="46" y2="52" stroke="#FFD100" stroke-width="2"/>
+  <!-- Motor: Top-Left -->
+  <circle cx="46" cy="52" r="9" fill="none" stroke="#FFD100" stroke-width="2"/>
+  <circle cx="46" cy="52" r="3" fill="#FFD100"/>
+  <!-- Propeller: Top-Left -->
+  <line x1="34" y1="52" x2="58" y2="52" stroke="#f5f5f0" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="46" y1="40" x2="46" y2="64" stroke="#f5f5f0" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Arm: Top-Right -->
+  <line x1="92" y1="72" x2="114" y2="52" stroke="#FFD100" stroke-width="2"/>
+  <!-- Motor: Top-Right -->
+  <circle cx="114" cy="52" r="9" fill="none" stroke="#FFD100" stroke-width="2"/>
+  <circle cx="114" cy="52" r="3" fill="#FFD100"/>
+  <!-- Propeller: Top-Right -->
+  <line x1="102" y1="52" x2="126" y2="52" stroke="#f5f5f0" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="114" y1="40" x2="114" y2="64" stroke="#f5f5f0" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Arm: Bottom-Left -->
+  <line x1="68" y1="96" x2="46" y2="116" stroke="#FFD100" stroke-width="2"/>
+  <!-- Motor: Bottom-Left -->
+  <circle cx="46" cy="116" r="9" fill="none" stroke="#FFD100" stroke-width="2"/>
+  <circle cx="46" cy="116" r="3" fill="#FFD100"/>
+  <!-- Propeller: Bottom-Left -->
+  <line x1="34" y1="116" x2="58" y2="116" stroke="#f5f5f0" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="46" y1="104" x2="46" y2="128" stroke="#f5f5f0" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Arm: Bottom-Right -->
+  <line x1="92" y1="96" x2="114" y2="116" stroke="#FFD100" stroke-width="2"/>
+  <!-- Motor: Bottom-Right -->
+  <circle cx="114" cy="116" r="9" fill="none" stroke="#FFD100" stroke-width="2"/>
+  <circle cx="114" cy="116" r="3" fill="#FFD100"/>
+  <!-- Propeller: Bottom-Right -->
+  <line x1="102" y1="116" x2="126" y2="116" stroke="#f5f5f0" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="114" y1="104" x2="114" y2="128" stroke="#f5f5f0" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Crosshair circle around full drone -->
+  <circle cx="80" cy="84" r="52" fill="none" stroke="#FFD100" stroke-width="0.75" stroke-dasharray="4 6" opacity="0.35"/>
+
+  <!-- Crosshair tick marks (compass points) -->
+  <line x1="80" y1="28" x2="80" y2="38" stroke="#FFD100" stroke-width="1.5" opacity="0.6"/>
+  <line x1="80" y1="130" x2="80" y2="140" stroke="#FFD100" stroke-width="1.5" opacity="0.6"/>
+  <line x1="24" y1="84" x2="34" y2="84" stroke="#FFD100" stroke-width="1.5" opacity="0.6"/>
+  <line x1="126" y1="84" x2="136" y2="84" stroke="#FFD100" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- ============================
+       WORDMARK
+       Starts at x=158
+  ============================= -->
+
+  <!-- "THE" -->
+  <text x="158" y="76"
+        font-family="'Bebas Neue', sans-serif"
+        font-size="18"
+        fill="#f5f5f0"
+        opacity="0.55"
+        letter-spacing="6">THE</text>
+
+  <!-- "DRONE" -->
+  <text x="155" y="118"
+        font-family="'Bebas Neue', sans-serif"
+        font-size="62"
+        fill="#f5f5f0"
+        letter-spacing="3">DRONE</text>
+
+  <!-- "COMPANY" -->
+  <text x="160" y="138"
+        font-family="'Share Tech Mono', monospace"
+        font-size="11"
+        fill="#FFD100"
+        letter-spacing="10">COMPANY</text>
+
+  <!-- Divider line between mark and wordmark -->
+  <line x1="148" y1="45" x2="148" y2="145"
+        stroke="#FFD100" stroke-width="0.75" opacity="0.3"/>
+
+  <!-- Tagline -->
+  <text x="158" y="162"
+        font-family="'Share Tech Mono', monospace"
+        font-size="8.5"
+        fill="#f5f5f0"
+        opacity="0.3"
+        letter-spacing="3.5">EVERY ANGLE. EVERY DETAIL.</text>
+
+</svg>
